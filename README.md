@@ -1,4 +1,4 @@
-<img align="right" width="200" height="37" src="./images/Gematik_Logo_Flag.png"/> <br/>
+<img align="right" width="250" src="https://raw.githubusercontent.com/gematik/gematik.github.io/master/Gematik_Logo_Flag_With_Background.png"/> <br/>
 
 # VSDM 2.0 Implementierungsleitfaden, FHIR-Profile und API
 
