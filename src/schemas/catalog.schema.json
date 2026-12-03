@@ -1,10 +1,10 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://service-discovery.prod.ti-platform.de/schema/catalog.schema.json",
-  "title": "TI Service Catalog Version 0.9.2",
-  "description": "Machine-readable catalog of Telematikinfrastruktur service instances and routing rules. Last updated 26.03.2026",
+  "title": "TI Service Catalog Schema Version 1.0.0",
+  "description": "Machine-readable catalog of Telematikinfrastruktur service instances and routing rules. Last updated 03.12.2026",
   "type": "object",
-  "required": ["format_version", "updated_at", "env", "service_instances"],
+  "required": ["format_version", "updated_at", "env", "service_instances", "static", "routing"],
   "additionalProperties": false,
   "properties": {
     "format_version": {
@@ -15,7 +15,7 @@
     },
     "updated_at": {
       "type": "integer",
-      "minimum": 1774508400,
+      "minimum": 1774508401,
       "description": "Unix Epoch Timestamp from the moment this file was last generated. Shall be updated when higher than previous value."
     },
     "env": {
@@ -29,6 +29,13 @@
       "minProperties": 1,
       "additionalProperties": {
         "$ref": "#/$defs/service_instance"
+      }
+    },
+    "static": {
+      "type": "object",
+      "description": "Map of static service types without any routing conditions to service instance IDs. Each static service type must have exactly one service instance ID.",
+      "additionalProperties": {
+        "$ref": "#/$defs/static_table"
       }
     },
     "routing": {
@@ -75,6 +82,11 @@
         "type": "string",
         "description": "Service instance ID. Must be a key in service_instances."
       }
+    },
+    "static_table": {
+      "type": "string",
+      "description": "Maps static service types to service instance IDs. Keys are service types, values are service instance IDs that must exist in service_instances.",
+      "minProperties": 0
     }
   }
 }
