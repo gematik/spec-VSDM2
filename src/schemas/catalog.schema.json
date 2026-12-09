@@ -71,6 +71,11 @@
           "type": "string",
           "format": "uri",
           "description": "Service URL. Base URL or full endpoint depending on service type."
+        },
+        "vsdm_profile_versions": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(,[0-9]+\\.[0-9]+\\.[0-9]+)*$",
+          "description": "A_28948: One or more supported VSDM profile versions as a comma-separated list."
         }
       }
     },
